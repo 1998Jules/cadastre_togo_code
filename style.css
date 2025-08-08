@@ -1,0 +1,159 @@
+/* --- Général --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+}
+
+/* --- Carte --- */
+#map {
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+}
+
+/* --- Panneau de Gauche (Conteneur principal) --- */
+#left-panel {
+    position: absolute;
+    top: 10px;
+    left: 70px;
+    z-index: 1000; /* Au-dessus de la carte */
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    width: 350px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+/* --- Bouton pour ouvrir la recherche --- */
+#toggle-search-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    background-color: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    margin-bottom: 7px;
+    text-align: left;
+}
+#toggle-search-btn:hover {
+    background-color: #34495e;
+}
+
+/* --- Panneau de Recherche --- */
+#search-panel {
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+}
+#search-panel.hidden, #parcel-info.hidden, #protected-info.hidden, #opposition-warning.hidden {
+    display: none;
+}
+
+#search-panel h4, #parcel-info h3, #parcel-info h4 {
+    margin-top: 0;
+    color: #2980b9;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 8px;
+}
+
+#search-panel label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+#search-panel input, #search-panel select {
+    width: calc(100% - 16px);
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+}
+
+#search-btn, #reset-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 5px;
+    font-size: 15px;
+}
+
+#search-btn { background-color: #2980b9; color: white; }
+#reset-btn { background-color: #c0392b; color: white; }
+
+/* --- Panneau d'Information de la Parcelle --- */
+#parcel-info {
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #c0392b;
+    cursor: pointer;
+}
+
+.info-box.public {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.field-box {
+    background-color: #ecf0f1;
+    border-radius: 5px;
+    padding: 10px;
+    font-size: 14px;
+    border-left: 3px solid #3498db;
+}
+.field-box strong {
+    color: #2c3e50;
+}
+
+/* --- Section Supplémentaire (Authentification) --- */
+#auth-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+#auth-btn:hover {
+    background-color: #d35400;
+}
+
+.warning-box {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 5px;
+    padding: 12px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+/* --- Contrôles Leaflet Draw --- */
+.leaflet-draw-toolbar {
+    top: 10px;
+}
+.leaflet-left .leaflet-draw-toolbar {
+    margin-left: 10px;
+}
