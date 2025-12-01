@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan cadastrale et cartographie</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- Leaflet Draw CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-draw@1.0.4/dist/leaflet.draw.css"/>
+  <!-- Font Awesome (icônes) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+
+  <!-- Ton style personnalisé -->
+  <link rel="stylesheet" href="style.css"/>
+
+</head>
+<body>
+  <header>
+    <img src="static/images/otr.jpg" alt="Logo" class="logo">
+    <h1><i class="fa-duotone fa-regular fa-map"></i> Plan  Cadastrale et cartographie</h1>
+     <div class="header-right">
+   
+    <!-- Bouton unique -->
+    <div id="userMenu" class="user-menu">
+      <button id="loginBtnHeader">Connexion</button>
+      <div id="userDropdown" class="dropdown-content">
+        <button id="showLoginForm">Se connecter</button>
+        <button id="showRegisterForm">S'inscrire</button>
+      </div>
+    </div>
+  </div>
+  </header>
+  
+  <!-- Forms cachés -->
+<div id="loginForm" style="display:none;">
+  <input type="text" id="loginUsername" placeholder="Nom d'utilisateur">
+  <input type="password" id="loginPassword" placeholder="Mot de passe">
+  <button id="submitLogin">Se connecter</button>
+</div>
+
+<div id="registerForm" style="display:none;">
+  <input type="text" id="registerUsername" placeholder="Nom d'utilisateur">
+  <input type="email" id="registerEmail" placeholder="Email">
+  <input type="password" id="registerPassword" placeholder="Mot de passe">
+  <button id="submitRegister">S'inscrire</button>
+</div>
+
+  <main class="container">
+<aside id="controls">
+  <button id="toolsToggle">🛠️ Outils de mise à jour</button>
+  <div id="toolsMenu" class="tools-menu" style="display:none;">
+    
+    <!-- Bouton aimant -->
+    <button id="toggleSnap">🔗 Activer Aimant</button>
+    
+    <!-- Recherche -->
+    <div id="search-container">
+      <h3>Recherche Parcelle</h3>
+      <input type="text" id="searchInput" placeholder="NUP, Section ou Ilot">
+      <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Rechercher</button>
+      <ul id="searchResults"></ul>
+    </div>
+
+    <!-- Opération -->
+    <h3>Opération</h3>
+    <label>
+      <select id="operation">
+        <option value="creation">Création</option>
+        <option value="fusion">Fusion</option>
+        <option value="division">Division</option>
+      </select>
+    </label>
+    <button id="submitBtn"><i class="fa-solid fa-play"></i> Exécuter</button>
+
+    <div id="form-container"></div>
+  </div>
+</aside>
+
+
+    <section id="map"></section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+ <!-- Libs -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@5.1.6/turf.min.js"></script>
+  <script src="https://unpkg.com/leaflet-geometryutil"></script>
+  <script src="https://unpkg.com/leaflet-snap/leaflet.snap.js"></script>
+
+  <!-- Ton script -->
+  <script src="app.js"></script>
+</body>
+</html>

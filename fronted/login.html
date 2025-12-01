@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion / Inscription</title>
+
+  <!-- Font Awesome pour icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+  
+
+  <div class="container">
+    <h1>Gestion Cadastrale</h1>
+
+    <button id="loginBtn" class="toggle-btn">Connexion</button>
+    <button id="registerBtn" class="toggle-btn">Inscription</button>
+
+    <!-- Formulaire login -->
+    <div id="loginForm">
+      <input type="text" id="loginUsername" placeholder="Nom d'utilisateur">
+      <input type="password" id="loginPassword" placeholder="Mot de passe">
+      <button id="submitLogin">Se connecter</button>
+    
+
+    <!-- Formulaire register -->
+    <div id="registerForm">
+      <input type="text" id="registerUsername" placeholder="Nom d'utilisateur">
+      <input type="email" id="registerEmail" placeholder="Email">
+      <input type="password" id="registerPassword" placeholder="Mot de passe">
+      <button id="submitRegister">S'inscrire</button>
+    </div>
+  </div>
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@5.1.6/turf.min.js"></script>
+  <script src="https://unpkg.com/leaflet-geometryutil"></script>
+<script src="https://unpkg.com/leaflet-snap/leaflet.snap.js"></script>
+
+</body>
+</html>
