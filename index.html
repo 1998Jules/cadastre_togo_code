@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Géoportail Cadastre</title>
+    <!-- Leaflet & Leaflet Draw CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Panneau de gauche pour les contrôles -->
+  <div id="left-panel">
+    <!-- Bouton pour afficher/masquer le panneau de recherche -->
+    <button id="toggle-search-btn">🔍 Rechercher une parcelle</button>
+
+    <!-- Panneau de recherche (initialement masqué ) -->
+    <div id="search-panel" class="hidden">
+      <h4>Recherche de Parcelle</h4>
+      <div>
+        <label for="commune-select">Commune :</label>
+        <select id="commune-select"><option value="">-- Toutes --</option></select>
+      </div>
+      <div>
+        <label for="quartier-select">Quartier :</label>
+        <select id="quartier-select"><option value="">-- Tous --</option></select>
+      </div>
+      <div>
+        <label for="section-input">Section :</label>
+        <input id="section-input" type="text" placeholder="Ex: A, B, ...">
+      </div>
+      <div>
+        <label for="ilot-input">Ilot :</label>
+        <input id="ilot-input" type="text" placeholder="Ex: 12">
+      </div>
+      <div>
+        <label for="nup-input">NUP :</label>
+        <input id="nup-input" type="text" placeholder="Ex: 12345">
+      </div>
+      <div>
+        <label for="tf-input">Numéro TF :</label>
+        <input id="tf-input" type="text" placeholder="Ex: 98765">
+      </div>
+      <div>
+        <label for="nom-input">Nom du propriétaire :</label>
+        <input id="nom-input" type="text" placeholder="Saisir un nom">
+      </div>
+      <button id="search-btn">Rechercher</button>
+      <button id="reset-btn">Réinitialiser</button>
+    </div>
+
+    <!-- Panneau d'information sur la parcelle (initialement masqué) -->
+    <div id="parcel-info" class="hidden">
+      <button class="close-btn" onclick="closeInfoPanel()">×</button>
+      <h3>📍 Informations sur la parcelle</h3>
+      
+      <!-- Informations publiques -->
+      <div class="info-box public">
+        <div class="field-box"><strong>Commune:</strong> <span id="commune">-</span></div>
+        <div class="field-box"><strong>Section:</strong> <span id="section">-</span></div>
+        <div class="field-box"><strong>Ilot:</strong> <span id="ilot">-</span></div>
+        <div class="field-box"><strong>NUP:</strong> <span id="nup">-</span></div>
+      </div>
+
+      <!-- Section pour les informations protégées -->
+      <div id="supplementary-info">
+        <button id="auth-btn" onclick="requestAuthentication()">Voir les informations supplémentaires</button>
+        
+        <div id="protected-info" class="hidden">
+          <div id="opposition-warning" class="warning-box hidden">
+            ⚠️ Cette parcelle fait l'objet d'une opposition.
+          </div>
+
+          <h4>📘 Titre Foncier</h4>
+          <div class="field-box"><strong>Numéro TF:</strong> <span id="num_tf">-</span></div>
+
+          <h4>🔐 Informations de Sécurisation</h4>
+          <div class="field-box"><strong>Numéro Requête:</strong> <span id="num_req">-</span></div>
+          <div class="field-box"><strong>Nature:</strong> <span id="nature">-</span></div>
+          <div class="field-box"><strong>Validation:</strong> <span id="validation">-</span></div>
+          <div class="field-box"><strong>Nom:</strong> <span id="nom_req">-</span></div>
+          <div class="field-box"><strong>Prénom:</strong> <span id="prenom_req">-</span></div>
+          <div class="field-box"><strong>Date Demande:</strong> <span id="date_deman">-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carte Leaflet -->
+  <div id="map"></div>
+
+  <!-- Scripts JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@turf/turf@6/turf.min.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
